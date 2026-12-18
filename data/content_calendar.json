@@ -1,0 +1,736 @@
+{
+  "version": "1.0",
+  "default_evergreen_ratio": 70,
+  "lead_time_days": {
+    "min": 60,
+    "max": 90
+  },
+  "seasonal_events": [
+    {
+      "id": "new_year",
+      "name": "New Year Celebration",
+      "date_type": "fixed",
+      "month": 1,
+      "day": 1,
+      "adobe_category_id": 8,
+      "commercial_angles": [
+        "minimalist geometric fireworks burst over city skyline",
+        "modern celebration confetti ribbons and golden stars composition",
+        "new beginning calendar sunrise and abstract horizon geometry",
+        "champagne flutes toast silhouette with sparkling geometric rays",
+        "festive hourglass transition with luminous abstract light beams"
+      ],
+      "core_keywords": [
+        "new year", "celebration", "fireworks", "holiday", "festive",
+        "party", "vector", "illustration", "background", "minimalist"
+      ],
+      "secondary_keywords": [
+        "midnight", "sparkle", "confetti", "star", "winter", "january",
+        "greeting", "card", "banner", "event", "countdown", "fresh start",
+        "golden", "luxury", "modern", "flat", "graphic", "design",
+        "template", "decorative", "abstract", "clean", "geometric", "concept",
+        "no people", "nobody", "commercial", "marketing", "promotion", "poster"
+      ]
+    },
+    {
+      "id": "lunar_new_year",
+      "name": "Lunar New Year / Imlek",
+      "date_type": "lookup",
+      "dates_by_year": {
+        "2025": "2025-01-29",
+        "2026": "2026-02-17",
+        "2027": "2027-02-06",
+        "2028": "2028-01-26",
+        "2029": "2029-02-13",
+        "2030": "2030-02-03",
+        "2031": "2031-01-23",
+        "2032": "2032-02-11"
+      },
+      "fallback_month": 2,
+      "fallback_day": 5,
+      "adobe_category_id": 15,
+      "commercial_angles": [
+        "hanging red paper lanterns with stylized golden cloud swirls",
+        "plum blossom branch framing minimalist geometric pagoda roof",
+        "traditional decorative paper fan with auspicious wave patterns",
+        "festive red envelopes arrangement with floral medallions",
+        "layered paper-cut moon gate with stylized bamboo and lanterns"
+      ],
+      "core_keywords": [
+        "lunar new year", "chinese new year", "lantern", "asian", "festival",
+        "red", "gold", "vector", "illustration", "traditional"
+      ],
+      "secondary_keywords": [
+        "imlek", "spring festival", "blossom", "cloud", "ornament", "culture",
+        "celebration", "holiday", "prosperity", "fortune", "oriental", "pattern",
+        "decorative", "greeting", "card", "banner", "background", "modern",
+        "minimalist", "flat", "paper cut", "geometric", "festive", "graphic",
+        "no people", "nobody", "template", "poster", "design", "art"
+      ]
+    },
+    {
+      "id": "valentines_day",
+      "name": "Valentine's Day",
+      "date_type": "fixed",
+      "month": 2,
+      "day": 14,
+      "adobe_category_id": 8,
+      "commercial_angles": [
+        "layered botanical hearts with intertwined minimalist rose stems",
+        "paper-cut geometric heart tunnel with soft coral depth shadows",
+        "modern love letter envelope bursting with stylized floral sprigs",
+        "abstract twin swans forming heart silhouette in calm geometric water",
+        "minimalist gift box with floating ribbon curls and heart confetti"
+      ],
+      "core_keywords": [
+        "valentine", "love", "heart", "romance", "february",
+        "holiday", "vector", "illustration", "card", "floral"
+      ],
+      "secondary_keywords": [
+        "romantic", "rose", "gift", "envelope", "ribbon", "affection",
+        "couple", "greeting", "celebration", "pink", "coral", "crimson",
+        "minimalist", "modern", "flat", "paper cut", "background", "banner",
+        "decorative", "abstract", "clean", "geometric", "design", "template",
+        "no people", "nobody", "marketing", "sale", "poster", "graphic"
+      ]
+    },
+    {
+      "id": "ramadan_eid",
+      "name": "Ramadan & Eid al-Fitr",
+      "date_type": "lookup",
+      "dates_by_year": {
+        "2025": "2025-03-30",
+        "2026": "2026-03-20",
+        "2027": "2027-03-10",
+        "2028": "2028-02-27",
+        "2029": "2029-02-15",
+        "2030": "2030-02-05",
+        "2031": "2031-01-25",
+        "2032": "2032-01-14"
+      },
+      "fallback_month": 3,
+      "fallback_day": 10,
+      "adobe_category_id": 15,
+      "commercial_angles": [
+        "crescent moon and ornate hanging fanoos lanterns over minimalist mosque domes",
+        "islamic geometric star tessellation archway framing night sky",
+        "layered paper-cut desert dunes with glowing crescent moon and lanterns",
+        "minimalist date palm silhouette beside stylized architectural arches",
+        "elegant mandala rosette with hanging geometric lanterns and stars"
+      ],
+      "core_keywords": [
+        "ramadan", "eid", "islamic", "lantern", "crescent moon",
+        "mosque", "vector", "illustration", "greeting", "ornament"
+      ],
+      "secondary_keywords": [
+        "eid al-fitr", "mubarak", "kareem", "fanoos", "arch", "geometric",
+        "star", "night", "gold", "emerald", "teal", "celebration",
+        "culture", "religion", "holiday", "festival", "background", "banner",
+        "card", "minimalist", "modern", "flat", "paper cut", "decorative",
+        "no people", "nobody", "template", "poster", "design", "art"
+      ]
+    },
+    {
+      "id": "spring_earth_day",
+      "name": "Spring & Earth Day",
+      "date_type": "fixed",
+      "month": 4,
+      "day": 22,
+      "adobe_category_id": 5,
+      "commercial_angles": [
+        "stylized planet globe wrapped in sprouting leaves and clean wind turbines",
+        "botanical spring meadow with minimalist wildflowers and butterflies",
+        "eco-friendly terraced hill with solar panels and blooming trees",
+        "circular ecology wreath showing water cycle, leaves, and sun rays",
+        "minimalist terrarium glass dome enclosing lush geometric spring foliage"
+      ],
+      "core_keywords": [
+        "earth day", "spring", "ecology", "nature", "sustainability",
+        "planet", "green", "vector", "illustration", "environment"
+      ],
+      "secondary_keywords": [
+        "eco", "conservation", "leaf", "flower", "bloom", "botanical",
+        "renewable", "climate", "globe", "forest", "fresh", "organic",
+        "clean energy", "recycling", "awareness", "april", "garden", "background",
+        "minimalist", "modern", "flat", "graphic", "design", "poster",
+        "no people", "nobody", "template", "banner", "concept", "natural"
+      ]
+    },
+    {
+      "id": "summer_vacation",
+      "name": "Summer & Vacation",
+      "date_type": "fixed",
+      "month": 6,
+      "day": 21,
+      "adobe_category_id": 21,
+      "commercial_angles": [
+        "minimalist tropical beach cove with palm trees, surfboard, and layered waves",
+        "retro mid-century coastal lighthouse overlooking geometric ocean sunset",
+        "stylized travel suitcase surrounded by sunglasses, compass, and tropical leaves",
+        "isometric poolside resort terrace with umbrella and turquoise water",
+        "paper-cut ocean horizon with sailboats and radiant geometric sun"
+      ],
+      "core_keywords": [
+        "summer", "vacation", "beach", "travel", "tropical",
+        "holiday", "ocean", "vector", "illustration", "sun"
+      ],
+      "secondary_keywords": [
+        "palm", "wave", "coast", "island", "resort", "tourism",
+        "leisure", "sunshine", "adventure", "sea", "umbrella", "sailboat",
+        "sunset", "warm", "vibrant", "background", "banner", "poster",
+        "minimalist", "modern", "flat", "mid century", "graphic", "design",
+        "no people", "nobody", "template", "trip", "relaxation", "season"
+      ]
+    },
+    {
+      "id": "back_to_school",
+      "name": "Back to School",
+      "date_type": "fixed",
+      "month": 8,
+      "day": 15,
+      "adobe_category_id": 16,
+      "commercial_angles": [
+        "isometric study desk arrangement with stacked books, globe, and desk lamp",
+        "minimalist backpack surrounded by geometric pencils, ruler, and apple",
+        "stylized open book releasing geometric science icons and paper airplanes",
+        "clean monoline classroom stationery flat-lay grid composition",
+        "modern library bookshelf arch with colorful books and graduation cap"
+      ],
+      "core_keywords": [
+        "back to school", "education", "school", "study", "books",
+        "stationery", "learning", "vector", "illustration", "student"
+      ],
+      "secondary_keywords": [
+        "classroom", "pencil", "backpack", "globe", "knowledge", "academic",
+        "college", "university", "desk", "notebook", "ruler", "apple",
+        "autumn", "september", "august", "minimalist", "modern", "flat",
+        "isometric", "background", "banner", "poster", "graphic", "design",
+        "no people", "nobody", "template", "supply", "concept", "science"
+      ]
+    },
+    {
+      "id": "autumn_harvest",
+      "name": "Autumn & Harvest",
+      "date_type": "fixed",
+      "month": 9,
+      "day": 22,
+      "adobe_category_id": 11,
+      "commercial_angles": [
+        "layered paper-cut autumn forest valley with warm amber maple trees",
+        "minimalist harvest still life with stylized pumpkins, wheat stalks, and acorns",
+        "cozy geometric cabin nestled among falling terracotta foliage",
+        "botanical autumn wreath of oak leaves, berries, and pine cones",
+        "mid-century rolling hills with golden terraced fields and sunset"
+      ],
+      "core_keywords": [
+        "autumn", "fall", "harvest", "leaves", "pumpkin",
+        "season", "nature", "vector", "illustration", "botanical"
+      ],
+      "secondary_keywords": [
+        "maple", "oak", "foliage", "amber", "terracotta", "forest",
+        "cozy", "thanksgiving", "acorn", "wheat", "landscape", "warm",
+        "october", "november", "organic", "minimalist", "modern", "flat",
+        "paper cut", "background", "banner", "card", "graphic", "design",
+        "no people", "nobody", "template", "poster", "natural", "rustic"
+      ]
+    },
+    {
+      "id": "halloween",
+      "name": "Halloween Night",
+      "date_type": "fixed",
+      "month": 10,
+      "day": 31,
+      "adobe_category_id": 8,
+      "commercial_angles": [
+        "layered paper-cut haunted mansion silhouette against oversized full moon",
+        "minimalist carved geometric jack-o-lantern pumpkins with flying bats",
+        "stylized witch hat, bubbling potion cauldron, and crescent moon",
+        "spooky geometric dead tree hillside with glowing lantern pathway",
+        "modern flat editorial midnight graveyard iron gate with misty hills"
+      ],
+      "core_keywords": [
+        "halloween", "pumpkin", "spooky", "october", "moon",
+        "night", "holiday", "vector", "illustration", "autumn"
+      ],
+      "secondary_keywords": [
+        "bat", "haunted", "castle", "mansion", "lantern", "mystery",
+        "witch", "cauldron", "gothic", "silhouette", "purple", "orange",
+        "party", "celebration", "invitation", "background", "banner", "poster",
+        "minimalist", "modern", "flat", "paper cut", "graphic", "design",
+        "no people", "nobody", "template", "scary", "festive", "dark"
+      ]
+    },
+    {
+      "id": "black_friday_cyber_monday",
+      "name": "Black Friday / Cyber Monday",
+      "date_type": "nth_weekday",
+      "month": 11,
+      "weekday": 4,
+      "nth": 4,
+      "adobe_category_id": 3,
+      "commercial_angles": [
+        "minimalist isometric shopping bags and gift boxes on geometric podium",
+        "bold bauhaus discount tag geometry with dynamic lightning ribbon accents",
+        "sleek dark-mode ecommerce shopping cart with glowing geometric packages",
+        "abstract faceted price tags floating over diagonal retail stripes",
+        "modern delivery boxes and credit card geometric burst composition"
+      ],
+      "core_keywords": [
+        "black friday", "cyber monday", "shopping", "sale", "ecommerce",
+        "retail", "discount", "vector", "illustration", "promotion"
+      ],
+      "secondary_keywords": [
+        "bag", "package", "delivery", "offer", "deal", "marketing",
+        "commerce", "store", "online", "november", "business", "tag",
+        "podium", "luxury", "bold", "dark", "neon", "background",
+        "banner", "poster", "minimalist", "modern", "isometric", "flat",
+        "no people", "nobody", "template", "campaign", "graphic", "design"
+      ]
+    },
+    {
+      "id": "christmas_winter",
+      "name": "Christmas & Winter Holidays",
+      "date_type": "fixed",
+      "month": 12,
+      "day": 25,
+      "adobe_category_id": 8,
+      "commercial_angles": [
+        "layered paper-cut snowy pine forest with geometric cabin and aurora sky",
+        "minimalist mid-century stylized christmas tree with geometric ornaments",
+        "hanging botanical evergreen wreath with red berries and golden bells",
+        "cozy winter village skyline under crisp geometric snowflakes",
+        "modern wrapped holiday gift boxes stacked beside glowing pine branches"
+      ],
+      "core_keywords": [
+        "christmas", "winter", "holiday", "snow", "tree",
+        "festive", "december", "vector", "illustration", "celebration"
+      ],
+      "secondary_keywords": [
+        "snowflake", "pine", "forest", "gift", "ornament", "wreath",
+        "season", "greeting", "card", "cozy", "cabin", "star",
+        "red", "green", "gold", "background", "banner", "poster",
+        "minimalist", "modern", "flat", "paper cut", "graphic", "design",
+        "no people", "nobody", "template", "xmas", "cold", "merry"
+      ]
+    }
+  ],
+  "evergreen_themes": [
+    {
+      "id": "business_finance",
+      "name": "Business & Finance",
+      "adobe_category_id": 3,
+      "subjects": [
+        "ascending geometric growth bar chart with stylized rocket trajectory",
+        "isometric financial strategy board with coins, compass, and upward arrow",
+        "minimalist remote workspace desk with laptop, coffee cup, and calendar",
+        "abstract corporate synergy puzzle pieces forming ascending staircase",
+        "fintech digital wallet shield with clean orbital coin rings",
+        "balanced investment portfolio scales with geometric buildings and chart",
+        "strategic chess knight on modular isometric grid landscape",
+        "global business network arcs connecting minimalist city skylines"
+      ],
+      "core_keywords": [
+        "business", "finance", "growth", "strategy", "corporate",
+        "fintech", "analytics", "vector", "illustration", "success"
+      ],
+      "secondary_keywords": [
+        "investment", "economy", "chart", "startup", "marketing", "management",
+        "remote work", "office", "wealth", "banking", "profit", "innovation",
+        "planning", "leadership", "data", "modern", "minimalist", "flat",
+        "isometric", "background", "concept", "graphic", "design", "presentation",
+        "no people", "nobody", "template", "commercial", "digital", "clean"
+      ]
+    },
+    {
+      "id": "technology_ai_ui",
+      "name": "Technology, AI & UI/UX Icons",
+      "adobe_category_id": 19,
+      "subjects": [
+        "stylized neural network brain nodes with luminous geometric circuits",
+        "isometric cloud computing server cubes connected by clean data pipes",
+        "minimalist cybersecurity padlock shield surrounded by hexagonal mesh",
+        "modular UI/UX wireframe dashboard panels floating in clean perspective",
+        "abstract microchip processor core with radiating symmetrical traces",
+        "robotics mechanical arm assembling clean geometric building blocks",
+        "quantum orbital atom lattice with glowing geometric data nodes",
+        "clean monoline set of smart home and IoT connectivity devices"
+      ],
+      "core_keywords": [
+        "technology", "artificial intelligence", "digital", "network", "data",
+        "cloud", "innovation", "vector", "illustration", "futuristic"
+      ],
+      "secondary_keywords": [
+        "ai", "cybersecurity", "interface", "ui", "ux", "software",
+        "chip", "circuit", "automation", "computing", "server", "code",
+        "algorithm", "system", "modern", "minimalist", "isometric", "flat",
+        "abstract", "background", "icon", "concept", "graphic", "design",
+        "no people", "nobody", "tech", "web", "template", "clean"
+      ]
+    },
+    {
+      "id": "sustainability_green_energy",
+      "name": "Sustainability, Green Energy & Eco Lifestyle",
+      "adobe_category_id": 5,
+      "subjects": [
+        "minimalist wind turbine valley paired with clean geometric solar arrays",
+        "circular zero-waste recycling loop enclosing sprouting botanical leaves",
+        "isometric eco-smart green house with rooftop solar panels and garden",
+        "stylized hydroelectric dam and flowing clean geometric river ribbons",
+        "electric vehicle charging station framed by lush minimalist trees",
+        "abstract green leaf formed from solar grid cells and water droplets",
+        "sustainable urban skyline integrated with vertical terraced forests",
+        "clean hydrogen energy sphere surrounded by botanical wave rings"
+      ],
+      "core_keywords": [
+        "sustainability", "green energy", "renewable", "eco", "environment",
+        "solar", "wind", "vector", "illustration", "nature"
+      ],
+      "secondary_keywords": [
+        "ecology", "climate", "clean energy", "recycling", "carbon neutral", "turbine",
+        "leaf", "earth", "conservation", "organic", "future", "esg",
+        "power", "electricity", "sustainable", "minimalist", "modern", "flat",
+        "isometric", "background", "concept", "graphic", "design", "poster",
+        "no people", "nobody", "template", "lifestyle", "green", "clean"
+      ]
+    },
+    {
+      "id": "health_medical_wellness",
+      "name": "Health, Medical & Mental Wellness",
+      "adobe_category_id": 12,
+      "subjects": [
+        "minimalist stylized lotus blossom radiating calm concentric wellness waves",
+        "clean geometric DNA double helix intertwined with botanical leaves",
+        "modern healthcare stethoscope forming balanced heart emblem with pulse wave",
+        "abstract mindfulness head silhouette filled with serene mountain layers",
+        "isometric telemedicine health app panels with medical cross and capsules",
+        "balanced stone cairn stacked beside tranquil geometric water ripples",
+        "stylized immune shield emblem surrounded by organic cellular spheres",
+        "clean nutrition bowl illustration with geometric fruits and herbs"
+      ],
+      "core_keywords": [
+        "health", "medical", "wellness", "mindfulness", "healthcare",
+        "mental health", "balance", "vector", "illustration", "care"
+      ],
+      "secondary_keywords": [
+        "medicine", "therapy", "calm", "meditation", "clinic", "science",
+        "dna", "heart", "pulse", "wellbeing", "holistic", "healing",
+        "fitness", "nutrition", "harmony", "minimalist", "modern", "flat",
+        "clean", "background", "concept", "graphic", "design", "poster",
+        "no people", "nobody", "template", "lifestyle", "organic", "serene"
+      ]
+    },
+    {
+      "id": "botanical_flora_nature",
+      "name": "Botanical, Flora & Minimalist Nature",
+      "adobe_category_id": 14,
+      "subjects": [
+        "minimalist monstera and palm frond arrangement in ceramic arch vase",
+        "mid-century stylized desert cacti and terracotta hills under warm sun",
+        "layered paper-cut mountain ridges with misty pine silhouettes",
+        "clean monoline botanical eucalyptus and olive branch composition",
+        "abstract tropical hibiscus and fern leaves in harmonious asymmetric frame",
+        "minimalist zen bonsai tree perched on geometric coastal rock",
+        "stylized wildflower meadow silhouette against pastel sunrise arcs",
+        "nordic pine forest and serene geometric lake reflection"
+      ],
+      "core_keywords": [
+        "botanical", "flora", "nature", "plant", "leaf",
+        "minimalist", "landscape", "vector", "illustration", "organic"
+      ],
+      "secondary_keywords": [
+        "flower", "foliage", "tropical", "monstera", "mountain", "forest",
+        "garden", "natural", "floral", "modern", "art", "wall art",
+        "poster", "boho", "terracotta", "pastel", "flat", "paper cut",
+        "background", "decorative", "elegant", "graphic", "design", "clean",
+        "no people", "nobody", "template", "print", "aesthetic", "herb"
+      ]
+    },
+    {
+      "id": "abstract_geometric_backgrounds",
+      "name": "Abstract Geometric, Wave & Presentation Backgrounds",
+      "adobe_category_id": 8,
+      "subjects": [
+        "flowing layered topographic contour ribbons with subtle depth contrast",
+        "bauhaus balanced composition of overlapping arches, semicircles, and grids",
+        "dynamic diagonal geometric prism waves for modern presentation backdrop",
+        "minimalist Swiss-style interlocking circles and diagonal structural bars",
+        "smooth fluid abstract wave ribbons sweeping across negative space",
+        "isometric architectural stair blocks forming optical geometric pattern",
+        "mid-century sun arcs, organic pebbles, and crisp geometric lines",
+        "layered paper-cut curved canyon waves with luminous color progression"
+      ],
+      "core_keywords": [
+        "abstract", "geometric", "background", "wave", "modern",
+        "minimalist", "pattern", "vector", "graphic", "presentation"
+      ],
+      "secondary_keywords": [
+        "wallpaper", "backdrop", "bauhaus", "shape", "curve", "fluid",
+        "gradient", "texture", "layout", "banner", "slide", "corporate",
+        "creative", "contemporary", "stylish", "clean", "colorful", "art",
+        "poster", "cover", "brochure", "design", "illustration", "decorative",
+        "no people", "nobody", "template", "website", "marketing", "digital"
+      ]
+    },
+    {
+      "id": "education_science_infographics",
+      "name": "Education, Science & Infographic Elements",
+      "adobe_category_id": 16,
+      "subjects": [
+        "stylized laboratory microscope with geometric flasks and molecular rings",
+        "solar system planetary orbits with clean concentric trajectory lines",
+        "isometric modular infographic pillar stages connected by clean arrows",
+        "minimalist telescope aimed at geometric constellations and ringed planet",
+        "abstract knowledge tree growing from stacked geometric books",
+        "clean chemistry hexagon lattice with glowing laboratory beakers",
+        "modern radar and circular timeline infographic architecture",
+        "stylized lightbulb filled with interlocking gears and geometric sparks"
+      ],
+      "core_keywords": [
+        "science", "education", "infographic", "research", "laboratory",
+        "discovery", "knowledge", "vector", "illustration", "concept"
+      ],
+      "secondary_keywords": [
+        "chemistry", "astronomy", "physics", "biology", "learning", "academy",
+        "diagram", "process", "innovation", "idea", "space", "planet",
+        "molecule", "microscope", "study", "minimalist", "modern", "flat",
+        "isometric", "background", "presentation", "graphic", "design", "clean",
+        "no people", "nobody", "template", "data", "chart", "academic"
+      ]
+    },
+    {
+      "id": "architecture_interior",
+      "name": "Modern Architecture & Minimalist Interior Concepts",
+      "adobe_category_id": 2,
+      "subjects": [
+        "minimalist sunlit architectural archway courtyard with geometric shadows",
+        "isometric Scandinavian living room nook with armchair, lamp, and plant",
+        "modern cantilevered glass villa overlooking tranquil geometric hills",
+        "clean monoline contemporary city skyline with sculptural tower curves",
+        "mid-century desert modernism facade with breeze blocks and palm",
+        "stylized spiral architectural staircase viewed from sculptural perspective",
+        "minimalist Mediterranean terraced buildings with warm coastal arches",
+        "geometric atrium gallery with skylight beams and indoor greenery"
+      ],
+      "core_keywords": [
+        "architecture", "interior", "modern", "building", "minimalist",
+        "home", "design", "vector", "illustration", "house"
+      ],
+      "secondary_keywords": [
+        "real estate", "urban", "cityscape", "arch", "courtyard", "villa",
+        "living room", "furniture", "scandinavian", "contemporary", "facade", "property",
+        "construction", "geometric", "spatial", "flat", "isometric", "monoline",
+        "background", "concept", "graphic", "poster", "aesthetic", "clean",
+        "no people", "nobody", "template", "structural", "studio", "decor"
+      ]
+    }
+  ],
+  "matrix_dimensions": {
+    "compositions": [
+      {
+        "id": "centered_hero",
+        "label": "Centered Hero Focal",
+        "description": "Balanced central focal motif framed by generous clean negative space and subtle geometric anchors"
+      },
+      {
+        "id": "rule_of_thirds_asymmetric",
+        "label": "Asymmetric Rule-of-Thirds",
+        "description": "Primary visual mass weighted on the right or left third with open copy-space zone for commercial buyers"
+      },
+      {
+        "id": "diagonal_dynamic_flow",
+        "label": "Diagonal Dynamic Flow",
+        "description": "Energetic sweeping diagonal trajectory guiding the eye from bottom-left to top-right"
+      },
+      {
+        "id": "modular_bento_grid",
+        "label": "Modular Bento Grid",
+        "description": "Structured multi-panel rounded modular cells harmonizing distinct related sub-motifs"
+      },
+      {
+        "id": "radial_mandala_symmetry",
+        "label": "Radial Symmetry",
+        "description": "Concentric circular rings and balanced radial geometry expanding outward from center"
+      },
+      {
+        "id": "layered_depth_horizon",
+        "label": "Layered Depth Horizon",
+        "description": "Distinct foreground, midground, and background overlapping silhouettes creating atmospheric depth"
+      },
+      {
+        "id": "editorial_framed_arch",
+        "label": "Editorial Framed Arch",
+        "description": "Central architectural arch window enclosing the main subject with clean border accents"
+      },
+      {
+        "id": "isometric_diorama_cluster",
+        "label": "Isometric Floating Cluster",
+        "description": "Clean 30-degree isometric floating base platform with structured modular objects"
+      }
+    ],
+    "vector_styles": [
+      {
+        "id": "flat_editorial",
+        "label": "Flat Editorial Vector",
+        "description": "Crisp solid color blocks, sharp clean vector silhouettes, zero gradients or soft shadows, contemporary magazine look"
+      },
+      {
+        "id": "minimalist_geometric",
+        "label": "Minimalist Geometric",
+        "description": "Pure mathematical primitives, clean proportions, restrained shapes, strong visual rhythm and generous breathing room"
+      },
+      {
+        "id": "clean_monoline",
+        "label": "Clean Monoline / Line-Art",
+        "description": "Uniform stroke width clean line-art paths paired with selective offset solid pastel accent fills"
+      },
+      {
+        "id": "isometric_clean",
+        "label": "Isometric Clean Vector",
+        "description": "Precision 30-degree isometric planar faces with three-tone flat shading (top light, left mid, right deep)"
+      },
+      {
+        "id": "paper_cut_layered",
+        "label": "Paper-Cut Layered Vector",
+        "description": "Stacked sculpted curvilinear layers with crisp solid stepped shadow bands creating faux-3D papercraft depth without raster blur"
+      },
+      {
+        "id": "mid_century_modern",
+        "label": "Mid-Century Modern Flat",
+        "description": "Retro 1960s playful organic-geometric forms, atomic starbursts, bold warm terracotta-teal-mustard harmony"
+      },
+      {
+        "id": "bauhaus_abstract",
+        "label": "Bauhaus Abstract",
+        "description": "Constructivist modernist composition using primary geometric arcs, quarter-circles, grids, and architectural balance"
+      }
+    ],
+    "color_palettes": [
+      {
+        "id": "nordic_slate_teal",
+        "name": "Nordic Slate & Teal",
+        "bg": "#F4F7F9",
+        "primary": "#0F4C5C",
+        "secondary": "#2A9D8F",
+        "accent": "#E9C46A",
+        "dark": "#1D2D44",
+        "light": "#CBE8E6"
+      },
+      {
+        "id": "terracotta_botanical",
+        "name": "Terracotta Botanical",
+        "bg": "#FAF3EC",
+        "primary": "#C85A32",
+        "secondary": "#3D6B59",
+        "accent": "#E6A954",
+        "dark": "#2C2B29",
+        "light": "#EAD2BF"
+      },
+      {
+        "id": "cobalt_coral_editorial",
+        "name": "Cobalt & Coral Editorial",
+        "bg": "#F7F8FC",
+        "primary": "#1E3A8A",
+        "secondary": "#F25F5C",
+        "accent": "#FFE066",
+        "dark": "#111827",
+        "light": "#DBEAFE"
+      },
+      {
+        "id": "emerald_mint_eco",
+        "name": "Emerald & Mint Eco",
+        "bg": "#F2FBF7",
+        "primary": "#047857",
+        "secondary": "#34D399",
+        "accent": "#F59E0B",
+        "dark": "#064E3B",
+        "light": "#D1FAE5"
+      },
+      {
+        "id": "midnight_gold_luxury",
+        "name": "Midnight & Gold Luxury",
+        "bg": "#0F172A",
+        "primary": "#D4AF37",
+        "secondary": "#38BDF8",
+        "accent": "#F43F5E",
+        "dark": "#020617",
+        "light": "#334155"
+      },
+      {
+        "id": "bauhaus_primary",
+        "name": "Bauhaus Primary Modern",
+        "bg": "#F6F2E9",
+        "primary": "#D62828",
+        "secondary": "#1D3557",
+        "accent": "#F7B801",
+        "dark": "#1B1B1E",
+        "light": "#E5DCCB"
+      },
+      {
+        "id": "lavender_indigo_tech",
+        "name": "Lavender & Indigo Tech",
+        "bg": "#F5F3FF",
+        "primary": "#4F46E5",
+        "secondary": "#06B6D4",
+        "accent": "#EC4899",
+        "dark": "#1E1B4B",
+        "light": "#DDD6FE"
+      },
+      {
+        "id": "amber_crimson_festive",
+        "name": "Amber & Crimson Festive",
+        "bg": "#FFF8F0",
+        "primary": "#B91C1C",
+        "secondary": "#D97706",
+        "accent": "#FBBF24",
+        "dark": "#450A0A",
+        "light": "#FDE68A"
+      },
+      {
+        "id": "sage_sand_minimal",
+        "name": "Sage & Warm Sand",
+        "bg": "#F9F8F4",
+        "primary": "#588157",
+        "secondary": "#A3B18A",
+        "accent": "#BC6C25",
+        "dark": "#344E41",
+        "light": "#E6E4D8"
+      },
+      {
+        "id": "ocean_sunset_vibrant",
+        "name": "Ocean Sunset Vibrant",
+        "bg": "#FFF7ED",
+        "primary": "#0284C7",
+        "secondary": "#FB7185",
+        "accent": "#F97316",
+        "dark": "#0C4A6E",
+        "light": "#BAE6FD"
+      }
+    ],
+    "aspect_ratios": [
+      {
+        "id": "3:2",
+        "label": "3:2 Standard Landscape",
+        "svg_width": 3000,
+        "svg_height": 2000,
+        "jpg_width": 4500,
+        "jpg_height": 3000
+      },
+      {
+        "id": "16:9",
+        "label": "16:9 Widescreen",
+        "svg_width": 3840,
+        "svg_height": 2160,
+        "jpg_width": 4800,
+        "jpg_height": 2700
+      },
+      {
+        "id": "1:1",
+        "label": "1:1 Square",
+        "svg_width": 2500,
+        "svg_height": 2500,
+        "jpg_width": 3600,
+        "jpg_height": 3600
+      }
+    ]
+  }
+}

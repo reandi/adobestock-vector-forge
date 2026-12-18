@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "description": "Strict IP, Trademark, Artist Name, Copyrighted Character, Official Currency, and Prohibited Content Blacklist for Adobe Stock Compliance",
+  "categories": {
+    "trademarks_and_brands": [
+      "adobe", "photoshop", "illustrator", "apple", "iphone", "ipad", "macbook", "airpods",
+      "google", "android", "youtube", "microsoft", "windows", "xbox", "playstation", "sony",
+      "nintendo", "samsung", "nike", "adidas", "puma", "gucci", "chanel", "louis vuitton",
+      "prada", "rolex", "ferrari", "lamborghini", "porsche", "tesla", "bmw", "mercedes",
+      "audi", "toyota", "honda", "ford", "coca-cola", "coca cola", "pepsi", "starbucks",
+      "mcdonalds", "mcdonald's", "burger king", "kfc", "netflix", "spotify", "amazon",
+      "facebook", "meta", "instagram", "tiktok", "whatsapp", "twitter", "linkedin", "snapchat",
+      "openai", "chatgpt", "nvidia", "intel", "amd", "lego", "ikea", "airbnb", "uber",
+      "visa", "mastercard", "paypal", "american express", "fedex", "dhl", "ups",
+      "boeing", "airbus", "spacex", "nasa", "olympics", "olympic", "fifa", "nba", "nfl",
+      "red bull", "heineken", "disney", "pixar", "marvel", "dc comics", "warner bros",
+      "universal studios", "studio ghibli", "ghibli", "sanrio", "pokemon", "pokémon"
+    ],
+    "copyrighted_characters_and_franchises": [
+      "mickey mouse", "minnie mouse", "donald duck", "spider-man", "spiderman", "batman",
+      "superman", "iron man", "ironman", "captain america", "hulk", "thor", "avengers",
+      "joker", "wonder woman", "harry potter", "hogwarts", "star wars", "darth vader",
+      "yoda", "mandalorian", "lightsaber", "pikachu", "mario", "luigi", "zelda", "sonic",
+      "hello kitty", "barbie", "spongebob", "simpsons", "naruto", "goku", "dragon ball",
+      "one piece", "luffy", "totoro", "elsa", "frozen", "minions", "shrek", "transformers",
+      "godzilla", "lord of the rings", "minecraft", "fortnite", "roblox"
+    ],
+    "artists_and_living_creators": [
+      "picasso", "van gogh", "andy warhol", "warhol", "banksy", "keith haring", "basquiat",
+      "yayoi kusama", "kusama", "takashi murakami", "murakami", "jeff koons", "damien hirst",
+      "salvador dali", "dali", "monet", "klimt", "mucha", "alphonse mucha", "hayao miyazaki",
+      "miyazaki", "greg rutkowski", "rutkowski", "artgerm", "kaws", "shepard fairey",
+      "m.c. escher", "escher", "frida kahlo", "kahlo", "georgia o'keeffe", "mondrian",
+      "kandinsky", "matisse", "banksy style", "in the style of"
+    ],
+    "official_currency_and_gov_emblems": [
+      "us dollar bill", "dollar banknote", "euro banknote", "british pound note",
+      "official currency", "legal tender", "federal reserve note", "yen banknote",
+      "rupiah banknote", "counterfeit", "passport stamp", "official seal",
+      "red cross emblem", "red crescent emblem", "geneva convention emblem",
+      "coat of arms", "royal emblem", "national emblem", "presidential seal"
+    ],
+    "prohibited_and_unsafe_content": [
+      "nude", "nudity", "pornography", "erotic", "nsfw", "gore", "bloodshed", "violence",
+      "weapon", "assault rifle", "terrorism", "hate speech", "swastika", "nazi",
+      "drugs", "cocaine", "heroin", "tobacco brand", "vape brand", "gambling logo",
+      "self-harm", "suicide", "trademarked logo", "brand logo", "celebrity portrait"
+    ]
+  },
+  "custom_terms": []
+}

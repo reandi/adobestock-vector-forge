@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdobeStock Vector Forge — $0 Local AI Vector Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">VF</div>
+      <div>
+        <h1>AdobeStock Vector Forge</h1>
+        <p class="subtitle">Batch Vector Studio &bull; $0 Free-Tier Stack &bull; 3-Layer Anti-Duplicate</p>
+      </div>
+    </div>
+
+    <div class="topbar-meta">
+      <div class="stat-pills" id="topStats">
+        <span class="pill" title="Menunggu kurasi">Pending: <strong id="statPending">0</strong></span>
+        <span class="pill pill-success" title="Siap ekspor">Approved: <strong id="statApproved">0</strong></span>
+        <span class="pill pill-info" title="Sudah diekspor">Exported: <strong id="statExported">0</strong></span>
+        <span class="pill pill-warn" title="Hash diblokir permanen">Blacklist: <strong id="statBlacklist">0</strong></span>
+      </div>
+      <span class="badge" id="inkscapeBadge">Checking Inkscape...</span>
+      <button id="themeToggle" class="btn btn-ghost btn-sm" title="Ganti tema Dark/Light">Light Mode</button>
+    </div>
+  </header>
+
+  <div class="compliance-ribbon" role="alert">
+    <strong>Pengingat Kepatuhan Generative AI Adobe Stock:</strong>
+    Semua aset hasil AI <u>WAJIB</u> dicentang opsi <strong>"Created using generative AI tools"</strong> saat upload di Adobe Stock Contributor Portal.
+  </div>
+
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" data-tab="generator" role="tab">1. Generator &amp; Kalender</button>
+    <button class="tab-btn" data-tab="gallery" role="tab">2. Galeri Kurasi <span class="tab-count" id="tabGalleryCount">0</span></button>
+    <button class="tab-btn" data-tab="export" role="tab">3. Ekspor &amp; Riwayat Batch <span class="tab-count" id="tabExportCount">0</span></button>
+    <button class="tab-btn" data-tab="settings" role="tab">4. Pengaturan &amp; Blacklist</button>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 1: GENERATOR & KALENDER ==================== -->
+    <section id="tab-generator" class="tab-panel active">
+      <div class="grid-2">
+        <!-- Seasonal Lead-Time Calendar Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Smart Seasonal Lead-Time Engine (+60 s/d +90 Hari)</h2>
+            <span class="badge badge-info" id="calendarRefDate">Loading...</span>
+          </div>
+          <p class="muted">
+            Sistem otomatis menargetkan tema musiman 2–3 bulan sebelum hari H agar sempat dimoderasi &amp; terindeks Adobe Stock sebelum puncak pencarian.
+          </p>
+          <div class="window-box" id="leadWindowBox">
+            <div class="window-label">Jendela Produksi Aktif:</div>
+            <div class="window-dates" id="leadWindowDates">-</div>
+          </div>
+
+          <h3>Target Musiman Prioritas Saat Ini</h3>
+          <div id="activeSeasonList" class="season-list"></div>
+
+          <details class="mt-12">
+            <summary class="summary-toggle">Lihat seluruh kalender musiman 12 bulan ke depan</summary>
+            <div id="allSeasonList" class="season-mini-list mt-8"></div>
+          </details>
+        </div>
+
+        <!-- Batch Generator Controls Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Konfigurasi Produksi Batch</h2>
+            <span class="badge" id="apiKeyStatusBadge">API Key: Checking</span>
+          </div>
+
+          <form id="batchForm" class="form-stack">
+            <div class="form-row">
+              <label for="batchCount">Jumlah Aset per Batch (1–50)</label>
+              <input type="number" id="batchCount" min="1" max="50" value="10" required />
+            </div>
+
+            <div class="form-row">
+              <div class="label-between">
+                <label for="evergreenRatio">Komposisi Evergreen vs Musiman</label>
+                <span id="ratioReadout" class="mono">70% Evergreen / 30% Musiman</span>
+              </div>
+              <input type="range" id="evergreenRatio" min="0" max="100" step="5" value="70" />
+            </div>
+
+            <div class="form-row">
+              <label for="genMode">Mode Generasi AI ($0)</label>
+              <select id="genMode">
+                <option value="hybrid_blueprint" selected>Mode B: Hybrid (AI Blueprint 1x + Local Procedural Composer — Hemat Kuota)</option>
+                <option value="llm_to_svg">Mode A: LLM-to-SVG Langsung (Google Gemini Free Tier + RPM Queue)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label>Rasio Aspek Artboard</label>
+              <div class="chip-group" id="ratioChips">
+                <label class="chip"><input type="checkbox" value="3:2" checked /> 3:2 (3000&times;2000)</label>
+                <label class="chip"><input type="checkbox" value="16:9" checked /> 16:9 (3840&times;2160)</label>
+                <label class="chip"><input type="checkbox" value="1:1" checked /> 1:1 (2500&times;2500)</label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Filter Gaya Vektor (kosongkan = acak semua 7 gaya)</label>
+              <div class="chip-group" id="styleChips"></div>
+            </div>
+
+            <div class="actions-row">
+              <button type="submit" id="startBatchBtn" class="btn btn-primary">Mulai Produksi Batch</button>
+              <button type="button" id="cancelBatchBtn" class="btn btn-danger" disabled>Hentikan Batch</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Real-Time Progress & Telemetry -->
+      <div class="card mt-16">
+        <div class="card-header">
+          <h2>Progress Real-Time &amp; Log Validasi</h2>
+          <span class="badge" id="jobStatusBadge">Idle</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+        <div class="telemetry-grid mt-12">
+          <div class="metric-box">
+            <span class="metric-label">Diproses</span>
+            <span class="metric-val" id="metricProcessed">0 / 0</span>
+          </div>
+          <div class="metric-box metric-ok">
+            <span class="metric-label">Lolos Sanitasi &amp; Unik</span>
+            <span class="metric-val" id="metricAccepted">0</span>
+          </div>
+          <div class="metric-box metric-warn">
+            <span class="metric-label">Diblokir Duplikat (3-Lapis)</span>
+            <span class="metric-val" id="metricDup">0</span>
+          </div>
+          <div class="metric-box metric-err">
+            <span class="metric-label">Dibuang Cacat/Sanitizer</span>
+            <span class="metric-val" id="metricInvalid">0</span>
+          </div>
+        </div>
+        <div class="log-console mt-12" id="logConsole" aria-live="polite">
+          <div class="log-line muted">Siap memproduksi aset vektor Adobe Stock...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GALERI KURASI ==================== -->
+    <section id="tab-gallery" class="tab-panel">
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="btn btn-sm btn-tab-filter active" data-status="pending">Menunggu Kurasi (Pending)</button>
+          <button class="btn btn-sm btn-tab-filter" data-status="approved">Approved</button>
+          <button class="btn btn-sm btn-tab-filter" data-status="exported">Exported</button>
+          <button class="btn btn-sm btn-tab-filter" data-status="all">Semua Aktif</button>
+        </div>
+        <button id="refreshGalleryBtn" class="btn btn-ghost btn-sm">Refresh Galeri</button>
+      </div>
+
+      <div id="galleryGrid" class="gallery-grid mt-16"></div>
+    </section>
+
+    <!-- ==================== TAB 3: EKSPOR & RIWAYAT BATCH ==================== -->
+    <section id="tab-export" class="tab-panel">
+      <div class="alert-box alert-warning">
+        <strong>Checklist Wajib Sebelum Upload ke Adobe Stock Contributor Portal:</strong>
+        <ul>
+          <li>Setiap paket ekspor menyertakan <code>adobe_stock_metadata.csv</code> (UTF-8 tanpa BOM) dan <code>UPLOAD_COMPLIANCE_NOTE.txt</code>.</li>
+          <li>Pada portal Adobe Stock, centang <strong>"Created using generative AI tools"</strong> pada seluruh aset dari batch ini.</li>
+          <li>Aset yang sudah diekspor otomatis terkunci ke riwayat &amp; ledger permanen sehingga tidak akan pernah terekspor ganda.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2 mt-16">
+        <div class="card">
+          <div class="card-header">
+            <h2>Ekspor Aset Approved (<span id="approvedReadyCount">0</span> Siap)</h2>
+            <label class="inline-check"><input type="checkbox" id="selectAllExport" checked /> Pilih Semua</label>
+          </div>
+          <div id="approvedList" class="approved-list"></div>
+
+          <form id="exportForm" class="form-stack mt-16">
+            <div class="form-row">
+              <label for="exportFormat">Format Paket Upload Adobe Stock</label>
+              <select id="exportFormat">
+                <option value="svg_only">Opsi 1: Paket SVG Murni (.svg bersih + CSV + Compliance Note)</option>
+                <option value="eps_jpg">Opsi 2: Paket EPS PS Level 2 + JPG Preview &ge; 10 MP (via Inkscape CLI)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="batchLabel">Label Nama Batch (opsional)</label>
+              <input type="text" id="batchLabel" placeholder="misal: ramadan_evergreen_w1" maxlength="30" />
+            </div>
+            <label class="inline-check">
+              <input type="checkbox" id="createZip" checked /> Bungkus otomatis menjadi file <code>.zip</code> siap distribusi
+            </label>
+            <button type="submit" id="runExportBtn" class="btn btn-primary">Ekspor Paket Adobe Stock</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Riwayat Batch Terekspor</h2>
+            <button id="refreshExportsBtn" class="btn btn-ghost btn-sm">Refresh</button>
+          </div>
+          <div id="exportHistoryList" class="history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PENGATURAN & BLACKLIST ==================== -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Pengaturan AI ($0 Free Tier) &amp; Threshold</h2>
+          </div>
+          <form id="settingsForm" class="form-stack">
+            <div class="form-row">
+              <label for="setProvider">Provider AI Aktif</label>
+              <select id="setProvider">
+                <option value="gemini">Google AI Studio — Gemini Free Tier (Utama)</option>
+                <option value="openai_compatible">OpenAI-Compatible Gratis (Groq / OpenRouter Free / Ollama Lokal)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="setGeminiKey">Gemini API Key (disimpan di <code>.env</code> lokal, tidak di-hardcode)</label>
+              <input type="password" id="setGeminiKey" placeholder="AIza... (dapatkan gratis di aistudio.google.com/apikey)" autocomplete="off" />
+              <small class="muted" id="geminiKeyHint">Status: -</small>
+            </div>
+
+            <div class="form-row">
+              <label for="setGeminiModel">Model Gemini</label>
+              <input type="text" id="setGeminiModel" list="geminiModelsList" value="gemini-2.5-flash" />
+              <datalist id="geminiModelsList">
+                <option value="gemini-3.5-flash-lite"></option>
+                <option value="gemini-3.5-flash"></option>
+                <option value="gemini-2.5-flash"></option>
+                <option value="gemini-2.5-flash-lite"></option>
+              </datalist>
+            </div>
+
+            <div class="form-row">
+              <label for="setRpm">Batas Aman Rate-Limit API Gratis (RPM)</label>
+              <input type="number" id="setRpm" min="1" max="60" value="10" />
+            </div>
+
+            <div class="form-row">
+              <label for="setPhash">Threshold Deduplikasi Visual pHash/dHash (Hamming Distance &le; nilai = Duplikat)</label>
+              <input type="number" id="setPhash" min="0" max="32" value="10" />
+            </div>
+
+            <div class="grid-2-tight">
+              <div class="form-row">
+                <label for="setLeadMin">Lead-Time Min (Hari)</label>
+                <input type="number" id="setLeadMin" min="1" max="180" value="60" />
+              </div>
+              <div class="form-row">
+                <label for="setLeadMax">Lead-Time Max (Hari)</label>
+                <input type="number" id="setLeadMax" min="7" max="240" value="90" />
+              </div>
+            </div>
+
+            <details class="mt-8">
+              <summary class="summary-toggle">Konfigurasi Provider OpenAI-Compatible (Opsional)</summary>
+              <div class="form-stack mt-8">
+                <div class="form-row">
+                  <label for="setCompatUrl">Base URL (misal: http://127.0.0.1:11434/v1 atau https://api.groq.com/openai/v1)</label>
+                  <input type="text" id="setCompatUrl" placeholder="https://api.groq.com/openai/v1" />
+                </div>
+                <div class="form-row">
+                  <label for="setCompatModel">Nama Model</label>
+                  <input type="text" id="setCompatModel" placeholder="llama-3.3-70b-versatile" />
+                </div>
+                <div class="form-row">
+                  <label for="setCompatKey">API Key (opsional untuk Ollama lokal)</label>
+                  <input type="password" id="setCompatKey" autocomplete="off" />
+                </div>
+              </div>
+            </details>
+
+            <button type="submit" class="btn btn-primary mt-8">Simpan Pengaturan ke .env</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Editor Blacklist IP &amp; Merek Dagang (<code>ip_blacklist.json</code>)</h2>
+          </div>
+          <div class="form-stack">
+            <div class="form-row">
+              <label for="ipTestInput">Uji Cepat Kalimat / Keyword terhadap IP Guard</label>
+              <div class="inline-form">
+                <input type="text" id="ipTestInput" placeholder="Ketik teks uji, misal: minimalist nike sneaker vector..." />
+                <button type="button" id="ipTestBtn" class="btn btn-ghost">Cek IP</button>
+              </div>
+              <div id="ipTestResult" class="mt-4"></div>
+            </div>
+
+            <div class="form-row">
+              <label for="customBlacklistTerms">Kata Terlarang Tambahan (pisahkan dengan koma atau baris baru)</label>
+              <textarea id="customBlacklistTerms" rows="4" placeholder="brand_x, karakter_y, ..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <label for="ipBlacklistJson">JSON Lengkap <code>data/ip_blacklist.json</code></label>
+              <textarea id="ipBlacklistJson" rows="10" class="mono-area"></textarea>
+            </div>
+
+            <button type="button" id="saveBlacklistBtn" class="btn btn-primary">Simpan IP Blacklist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Permanent Rejected/Exported Hash Ledger -->
+      <div class="card mt-16">
+        <div class="card-header">
+          <h2>Ledger Permanen Anti-Kembar (<code>permanent_blacklist</code> SQLite)</h2>
+          <button id="refreshLedgerBtn" class="btn btn-ghost btn-sm">Refresh Ledger</button>
+        </div>
+        <p class="muted">Setiap konsep atau aset yang ditolak (Reject &amp; Blacklist) maupun yang telah diekspor dikunci permanen di sini agar tidak pernah dibuat ulang.</p>
+        <div class="table-wrap mt-8">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Alasan</th>
+                <th>Konsep / Dimensi</th>
+                <th>SHA-256 (Prefix)</th>
+                <th>pHash / dHash</th>
+                <th>Waktu</th>
+              </tr>
+            </thead>
+            <tbody id="permanentBlacklistBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== LIGHTBOX ZOOM MODAL ==================== -->
+  <div id="lightboxModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Pratinjau Vektor">
+    <div class="modal-backdrop" id="lightboxBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="lightboxTitle">Pratinjau Vektor</h3>
+        <div class="bg-switcher">
+          <button type="button" class="btn btn-sm btn-ghost bg-opt active" data-bg="checker">Transparan</button>
+          <button type="button" class="btn btn-sm btn-ghost bg-opt" data-bg="white">Putih</button>
+          <button type="button" class="btn btn-sm btn-ghost bg-opt" data-bg="dark">Gelap</button>
+          <button type="button" id="lightboxClose" class="btn btn-sm btn-danger">Tutup</button>
+        </div>
+      </div>
+      <div id="lightboxCanvas" class="lightbox-canvas bg-checker">
+        <img id="lightboxImg" src="" alt="Vector Preview" />
+      </div>
+      <div id="lightboxMeta" class="lightbox-meta"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
